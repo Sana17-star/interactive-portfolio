@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Rasool | Professional Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            maroon: '#5c0622',
+                            gold: '#dfca9b',
+                            light: '#fdfbf7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body x-data="{ darkMode: false, cvModal: false, formState: 'idle', mobileMenu: false }" :class="{ 'dark bg-gray-900 text-gray-100': darkMode, 'bg-brand-light text-gray-800': !darkMode }" class="transition-colors duration-300 font-sans">
+
+    <nav class="sticky top-0 z-40 backdrop-blur-md bg-white/70 dark:bg-gray-950/70 border-b border-gray-200 dark:border-gray-800 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-wider text-brand-maroon dark:text-brand-gold">SANA RASOOL</a>
+            
+            <div class="hidden md:flex items-center space-x-8 font-medium">
+                <a href="#about" class="hover:text-brand-maroon dark:hover:text-brand-gold transition-colors">About</a>
+                <a href="#education" class="hover:text-brand-maroon dark:hover:text-brand-gold transition-colors">Education</a>
+                <a href="#skills" class="hover:text-brand-maroon dark:hover:text-brand-gold transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-brand-maroon dark:hover:text-brand-gold transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-brand-maroon dark:hover:text-brand-gold transition-colors">Contact</a>
+                
+                <button @click="darkMode = !darkMode" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-all">
+                    <i class="fa-solid" :class="darkMode ? 'fa-sun text-yellow-400' : 'fa-moon text-brand-maroon'"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center space-x-4 md:hidden">
+                <button @click="darkMode = !darkMode" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800">
+                    <i class="fa-solid" :class="darkMode ? 'fa-sun text-yellow-400' : 'fa-moon text-brand-maroon'"></i>
+                </button>
+                <button @click="mobileMenu = !mobileMenu" class="text-2xl focus:outline-none">
+                    <i class="fa-solid" :class="mobileMenu ? 'fa-xmark' : 'fa-bars'"></i>
+                </button>
+            </div>
+        </div>
+
+        <div x-show="mobileMenu" x-transition class="md:hidden bg-white dark:bg-gray-950 border-b border-gray-200 dark:border-gray-800 px-6 py-4 space-y-3 flex flex-col">
+            <a href="#about" @click="mobileMenu = false" class="py-2 border-b border-gray-100 dark:border-gray-900">About</a>
+            <a href="#education" @click="mobileMenu = false" class="py-2 border-b border-gray-100 dark:border-gray-900">Education</a>
+            <a href="#skills" @click="mobileMenu = false" class="py-2 border-b border-gray-100 dark:border-gray-900">Skills</a>
+            <a href="#projects" @click="mobileMenu = false" class="py-2 border-b border-gray-100 dark:border-gray-900">Projects</a>
+            <a href="#contact" @click="mobileMenu = false" class="py-2">Contact</a>
+        </div>
+    </nav>
+
+    <header id="about" class="max-w-6xl mx-auto px-4 py-20 md:py-32 grid md:grid-cols-12 gap-12 items-center">
+        <div class="md:col-span-7 space-y-6 text-center md:text-left">
+            <span class="inline-block px-4 py-1.5 rounded-full text-sm font-semibold bg-brand-maroon/10 text-brand-maroon dark:bg-brand-gold/10 dark:text-brand-gold tracking-wide uppercase animate-pulse">
+                Available for Industry Opportunities
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">
+                Hi, I am <span class="text-brand-maroon dark:text-brand-gold">Sana Rasool</span>
+            </h1>
+            <p class="text-xl md:text-2xl font-medium text-gray-600 dark:text-gray-300">
+                Software Engineer | Frontend Developer & UI/UX Designer
+            </p>
+            <p class="text-base md:text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl">
+                I am a highly motivated and detail-oriented Software Engineering graduate from the University of Sargodha. Fueled by an intense passion for building impactful, highly responsive, and user-centric digital environments, I specialize in crafting elegant modern web interfaces. By seamlessly combining engineering principles with modern UI/UX workflows in Figma, I transform raw design ideas into clean, semantic, production-ready code. Currently expanding my skill set and managing production tasks as a Web Development Intern at HexSoftwares.
+            </p>
+            
+            <div class="flex flex-wrap gap-4 justify-center md:justify-start pt-2">
+                <a href="#contact" class="px-8 py-3.5 bg-brand-maroon hover:bg-opacity-90 text-white font-semibold rounded-xl shadow-lg shadow-brand-maroon/30 transition-all hover:-translate-y-0.5">
+                    Let's Connect
+                </a>
+                <button @click="cvModal = true" class="px-8 py-3.5 border-2 border-brand-maroon dark:border-brand-gold text-brand-maroon dark:text-brand-gold font-semibold rounded-xl hover:bg-brand-maroon hover:text-white dark:hover:bg-brand-gold dark:hover:text-gray-900 transition-all hover:-translate-y-0.5 shadow-md">
+                    <i class="fa-solid fa-eye mr-2"></i> View CV
+                </button>
+            </div>
+
+            <div class="flex justify-center md:justify-start space-x-6 pt-4 text-2xl text-gray-500 dark:text-gray-400">
+                <a href="https://pk.linkedin.com/in/sana-awan-1ab96a283?utm_source=chatgpt.com" target="_blank" class="hover:text-brand-maroon dark:hover:text-brand-gold transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="mailto:rasoolsana90@gmail.com" class="hover:text-brand-maroon dark:hover:text-brand-gold transition-colors"><i class="fa-solid fa-envelope"></i></a>
+                <a href="tel:03019246483" class="hover:text-brand-maroon dark:hover:text-brand-gold transition-colors"><i class="fa-solid fa-phone"></i></a>
+            </div>
+        </div>
+
+        <div class="md:col-span-5 flex justify-center">
+            <div class="relative group w-72 h-72 md:w-80 md:h-80">
+                <div class="absolute inset-0 bg-brand-maroon dark:bg-brand-gold rounded-2xl rotate-6 opacity-20 group-hover:rotate-12 transition-transform duration-300"></div>
+                <div class="absolute inset-0 bg-brand-maroon dark:bg-brand-gold rounded-2xl -rotate-3 opacity-10 group-hover:-rotate-6 transition-transform duration-300"></div>
+                <div class="relative w-full h-full bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 p-8 flex flex-col justify-between">
+                    <div class="text-brand-maroon dark:text-brand-gold text-4xl"><i class="fa-solid0 fa-solid fa-laptop-code"></i></div>
+                    <div class="space-y-2">
+                        <h4 class="font-bold text-xl">HexSoftwares Internship</h4>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Gaining professional tech experience, mastering deployment models, responsive testing matrixes, and interactive application states.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <hr class="border-gray-200 dark:border-gray-800 max-w-6xl mx-auto">
+
+    <section id="education" class="max-w-6xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-12">
+        <div class="space-y-8">
+            <h2 class="text-3xl font-bold border-l-4 border-brand-maroon dark:border-brand-gold pl-4">Education Background</h2>
+            
+            <div class="space-y-6">
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700/50 hover:shadow-lg transition-shadow">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-lg md:text-xl">BS Software Engineering</h3>
+                        <span class="text-xs font-semibold px-2.5 py-1 bg-green-100 text-green-800 rounded-full dark:bg-green-900/30 dark:text-green-400">2022 - 2026</span>
+                    </div>
+                    <p class="text-brand-maroon dark:text-brand-gold font-medium text-sm">University of Sargodha</p>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm mt-2">Graduating with a strong academic standing of <strong class="text-gray-700 dark:text-gray-300">CGPA: 3.25 / 4.00</strong>, specializing in data structures, web systems design, and agile engineering patterns.</p>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700/50 hover:shadow-lg transition-shadow">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-lg md:text-xl">FSC (Pre-Medical)</h3>
+                        <span class="text-xs font-semibold px-2.5 py-1 bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300 rounded-full">2020 - 2022</span>
+                    </div>
+                    <p class="text-brand-maroon dark:text-brand-gold font-medium text-sm">Punjab College</p>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm mt-2">Completed with an exceptional score of <strong class="text-gray-700 dark:text-gray-300">90% Marks</strong>, building advanced logical frameworks and analytical research methods.</p>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700/50 hover:shadow-lg transition-shadow">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-lg md:text-xl">Matriculation (Science)</h3>
+                        <span class="text-xs font-semibold px-2.5 py-1 bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300 rounded-full">Graduated 2020</span>
+                    </div>
+                    <p class="text-brand-maroon dark:text-brand-gold font-medium text-sm">Science Discipline</p>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm mt-2">Secured <strong class="text-gray-700 dark:text-gray-300">93% Marks</strong>, establishing deep underlying foundational strengths in quantitative reasoning.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-8">
+            <h2 class="text-3xl font-bold border-l-4 border-brand-maroon dark:border-brand-gold pl-4">Work Experience</h2>
+            
+            <div class="space-y-6">
+                <div class="bg-gradient-to-br from-brand-maroon/[0.02] to-transparent dark:from-brand-gold/[0.02] bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md border-2 border-brand-maroon/20 dark:border-brand-gold/20">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-lg md:text-xl text-brand-maroon dark:text-brand-gold">Web Development Intern</h3>
+                        <span class="text-xs font-bold px-2.5 py-1 bg-brand-maroon text-white dark:bg-brand-gold dark:text-gray-900 rounded-full animate-pulse">Active</span>
+                    </div>
+                    <p class="font-semibold text-sm">HexSoftwares | Current</p>
+                    <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                        <li>Developing high-fidelity, device-agnostic layouts utilizing Tailwind CSS engine frameworks.</li>
+                        <li>Structuring modular Javascript application architectures to ensure optimized asset loading.</li>
+                        <li>Collaborating directly on real-world assignments to iterate on live UI/UX design prototypes.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700/50">
+                    <h3 class="font-bold text-lg mb-1"><i class="fa-solid fa-users text-brand-maroon dark:text-brand-gold mr-2"></i>General Secretary – EMS</h3>
+                    <p class="text-xs text-gray-400 mb-2">Department of Software Engineering</p>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Organized campus hackathons and tech events, managing cross-functional team dynamics and synchronizing communication pipelines between software department faculty and student batches.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="bg-white dark:bg-gray-950 transition-colors py-20">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <h2 class="text-3xl md:text-4xl font-bold">Technical Skillsets</h2>
+                <p class="text-gray-500">The primary tools, ecosystems, and stacks I specialize in using to bring digital ideas to life.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="p-6 bg-brand-light dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 text-center hover:shadow-lg hover:-translate-y-1 transition-all group">
+                    <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center text-orange-500 text-3xl group-hover:scale-110 transition-transform"><i class="fa-brands fa-html5"></i></div>
+                    <h4 class="font-bold">HTML5 Semantic Canvas</h4>
+                </div>
+                <div class="p-6 bg-brand-light dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 text-center hover:shadow-lg hover:-translate-y-1 transition-all group">
+                    <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center text-blue-500 text-3xl group-hover:scale-110 transition-transform"><i class="fa-brands fa-css3-alt"></i></div>
+                    <h4 class="font-bold">CSS3 & Tailwind CSS</h4>
+                </div>
+                <div class="p-6 bg-brand-light dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 text-center hover:shadow-lg hover:-translate-y-1 transition-all group">
+                    <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center text-yellow-500 text-3xl group-hover:scale-110 transition-transform"><i class="fa-brands fa-js"></i></div>
+                    <h4 class="font-bold">JavaScript (ES6+)</h4>
+                </div>
+                <div class="p-6 bg-brand-light dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 text-center hover:shadow-lg hover:-translate-y-1 transition-all group">
+                    <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center text-purple-500 text-3xl group-hover:scale-110 transition-transform"><i class="fa-brands fa-figma"></i></div>
+                    <h4 class="font-bold">UI/UX (Figma Prototyping)</h4>
+                </div>
+            </div>
+
+            <div class="mt-16 pt-10 border-t border-gray-100 dark:border-gray-800">
+                <h4 class="text-center font-bold text-gray-400 tracking-wider text-sm uppercase mb-6">Verified Industry Certifications</h4>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-xs font-semibold rounded-lg">CCNA Network Fundamentals</span>
+                    <span class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-xs font-semibold rounded-lg">Project Management Basics</span>
+                    <span class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-xs font-semibold rounded-lg">Python Programming & Data Analysis</span>
+                    <span class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-xs font-semibold rounded-lg">Digital Marketing Fundamentals</span>
+                    <span class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-xs font-semibold rounded-lg">Mexoxo – E-Council Certified Leader</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="max-w-6xl mx-auto px-4 py-20 text-gray-800 dark:text-gray-100">
+        <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <h2 class="text-3xl md:text-4xl font-bold">Featured Projects Portfolio</h2>
+            <p class="text-gray-500">Real-world applications engineered with a strong emphasis on speed, usability, and architecture.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group border border-gray-100 dark:border-gray-700/50">
+                <div class="p-8 space-y-4">
+                    <div class="text-brand-maroon dark:text-brand-gold text-2xl"><i class="fa-solid fa-user-tie"></i></div>
+                    <h3 class="text-xl font-bold group-hover:text-brand-maroon dark:group-hover:text-brand-gold transition-colors">Personal Portfolio Website</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">An advanced interactive portfolio designed specifically to highlight skills, responsive layout strategies, and customized light/dark mode event handlers.</p>
+                    <div class="flex space-x-2 pt-2">
+                        <span class="text-xs font-medium px-2.5 py-1 bg-gray-100 dark:bg-gray-700 rounded-md">Tailwind CSS</span>
+                        <span class="text-xs font-medium px-2.5 py-1 bg-gray-100 dark:bg-gray-700 rounded-md">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group border border-gray-100 dark:border-gray-700/50">
+                <div class="p-8 space-y-4">
+                    <div class="text-brand-maroon dark:text-brand-gold text-2xl"><i class="fa-solid fa-list-check"></i></div>
+                    <h3 class="text-xl font-bold group-hover:text-brand-maroon dark:group-hover:text-brand-gold transition-colors">To-Do List Application</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">A fully interactive task utility web application equipped with seamless client-side CRUD processing models and task completion trackers.</p>
+                    <div class="flex space-x-2 pt-2">
+                        <span class="text-xs font-medium px-2.5 py-1 bg-gray-100 dark:bg-gray-700 rounded-md">HTML5 Canvas</span>
+                        <span class="text-xs font-medium px-2.5 py-1 bg-gray-100 dark:bg-gray-700 rounded-md">Vanilla JS (ES6)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group border border-gray-100 dark:border-gray-700/50">
+                <div class="p-8 space-y-4">
+                    <div class="text-brand-maroon dark:text-brand-gold text-2xl"><i class="fa-solid fa-calendar-day"></i></div>
+                    <h3 class="text-xl font-bold group-hover:text-brand-maroon dark:group-hover:text-brand-gold transition-colors">Daily Planner Application</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">High fidelity workflow planner tracking mood indicators, active daily metrics, and automated alert hydration scheduling.</p>
+                    <div class="flex space-x-2 pt-2">
+                        <span class="text-xs font-medium px-2.5 py-1 bg-gray-100 dark:bg-gray-700 rounded-md">Flexbox Layout</span>
+                        <span class="text-xs font-medium px-2.5 py-1 bg-gray-100 dark:bg-gray-700 rounded-md">State Engine</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group border border-gray-100 dark:border-gray-700/50">
+                <div class="p-8 space-y-4">
+                    <div class="text-brand-maroon dark:text-brand-gold text-2xl"><i class="fa-brands fa-amazon"></i></div>
+                    <h3 class="text-xl font-bold group-hover:text-brand-maroon dark:group-hover:text-brand-gold transition-colors">Amazon Homepage Clone</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">An explicit styling clone engineered to replicate the structural components, sliding ad grids, and nested menu flows of Amazon’s frontend desktop catalog layout.</p>
+                    <div class="flex space-x-2 pt-2">
+                        <span class="text-xs font-medium px-2.5 py-1 bg-gray-100 dark:bg-gray-700 rounded-md">CSS Grid Layout</span>
+                        <span class="text-xs font-medium px-2.5 py-1 bg-gray-100 dark:bg-gray-700 rounded-md">UI Enhancement</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="bg-white dark:bg-gray-950 transition-colors py-20">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-12 gap-12">
+            <div class="md:col-span-5 space-y-6">
+                <h2 class="text-3xl font-bold tracking-tight">Let's build something exceptional together!</h2>
+                <p class="text-gray-500 leading-relaxed">
+                    Have an internship opportunity, project vacancy, or a software system layout to discuss? Drop a detailed request in the form!
+                </p>
+                
+                <div class="space-y-4 pt-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-brand-maroon/10 text-brand-maroon dark:bg-brand-gold/10 dark:text-brand-gold rounded-xl flex items-center justify-center"><i class="fa-solid fa-location-dot"></i></div>
+                        <span class="text-sm font-medium text-gray-600 dark:text-gray-400">Sargodha, Pakistan</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-brand-maroon/10 text-brand-maroon dark:bg-brand-gold/10 dark:text-brand-gold rounded-xl flex items-center justify-center"><i class="fa-solid fa-phone"></i></div>
+                        <a href="tel:03019246483" class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:underline">0301-9246483</a>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-brand-maroon/10 text-brand-maroon dark:bg-brand-gold/10 dark:text-brand-gold rounded-xl flex items-center justify-center"><i class="fa-solid fa-envelope"></i></div>
+                        <a href="mailto:rasoolsana90@gmail.com" class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:underline">rasoolsana90@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-7 bg-brand-light dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-xl relative">
+                
+                <div x-show="formState === 'success'" x-transition class="absolute inset-0 bg-white dark:bg-gray-900 rounded-3xl p-8 flex flex-col items-center justify-center text-center space-y-4 z-10">
+                    <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl animate-bounce">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold">Data Submitted to Backend!</h3>
+                    <p class="text-sm text-gray-500 max-w-sm">Thank you, Sana! The message has successfully avoided browser alert prompts and has been saved directly to your server backend portal storage.</p>
+                    <button @click="formState = 'idle'" class="px-6 py-2 bg-brand-maroon text-white dark:bg-brand-gold dark:text-gray-900 text-sm font-bold rounded-xl shadow">Send Another Message</button>
+                </div>
+
+                <div x-show="formState === 'error'" x-transition class="absolute inset-0 bg-white dark:bg-gray-900 rounded-3xl p-8 flex flex-col items-center justify-center text-center space-y-4 z-10">
+                    <div class="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-3xl">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold">Submission Error</h3>
+                    <p class="text-sm text-gray-500 max-w-sm">Something went wrong during data packaging or endpoint transmission. Please check your network or Formspree ID setup configuration.</p>
+                    <button @click="formState = 'idle'" class="px-6 py-2 bg-gray-500 text-white text-sm font-bold rounded-xl shadow">Try Again</button>
+                </div>
+
+                <form @submit.prevent="
+                    formState = 'submitting';
+                    fetch($el.action, {
+                        method: 'POST',
+                        body: new FormData($el),
+                        headers: { 'Accept': 'application/json' }
+                    })
+                    .then(response => {
+                        if (response.ok) {
+                            formState = 'success';
+                            $el.reset();
+                        } else {
+                            formState = 'error';
+                        }
+                    })
+                    .catch(error => {
+                        formState = 'error';
+                    });
+                " action="https://formspree.io/f/xpqnyokk" method="POST" class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">Your Full Name</label>
+                        <input type="text" name="name" required class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-maroon dark:focus:ring-brand-gold transition-all" placeholder="Sana Rasool">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">Email Address</label>
+                        <input type="email" name="email" required class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-maroon dark:focus:ring-brand-gold transition-all" placeholder="you@example.com">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">Message / Project Inquiry</label>
+                        <textarea name="message" rows="4" required class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-maroon dark:focus:ring-brand-gold transition-all" placeholder="Describe your exact development needs..."></textarea>
+                    </div>
+                    <button type="submit" :disabled="formState === 'submitting'" class="w-full py-4 bg-brand-maroon hover:bg-opacity-95 text-white dark:bg-brand-gold dark:text-gray-900 font-bold rounded-xl transition-all shadow-lg shadow-brand-maroon/20 hover:-translate-y-0.5 flex justify-center items-center">
+                        <span x-show="formState !== 'submitting'">Send Message <i class="fa-solid fa-paper-plane ml-2 text-sm"></i></span>
+                        <span x-show="formState === 'submitting'"><i class="fa-solid fa-spinner animate-spin"></i> Processing Submission...</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-gray-200 dark:border-gray-800 text-center py-8 text-sm text-gray-500">
+        <p>&copy; 2026 Sana Rasool.</p>
+    </footer>
+
+    <div x-show="cvModal" class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" x-transition>
+        <div @click.away="cvModal = false" class="bg-white dark:bg-gray-900 max-w-2xl w-full rounded-2xl overflow-hidden shadow-2xl border border-gray-200 dark:border-gray-800 relative">
+            
+            <div class="px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center bg-gray-50 dark:bg-gray-950">
+                <h3 class="font-bold text-lg text-brand-maroon dark:text-brand-gold"><i class="fa-solid fa-file-invoice mr-2"></i> Sana's Curriculum Vitae (CV)</h3>
+                <button @click="cvModal = false" class="text-xl font-bold hover:text-red-500 transition-colors">&times;</button>
+            </div>
+            
+            <div class="p-4 max-h-[75vh] overflow-y-auto bg-gray-100 dark:bg-gray-900 flex justify-center">
+                <img src="Gemini_Generated_Image_xsvjjkxsvjjkxsvj.png" alt="Sana Rasool CV Document" class="w-full h-auto rounded-lg shadow-md border border-gray-300 dark:border-gray-700">
+            </div>
+            
+            <div class="px-6 py-3 border-t border-gray-100 dark:border-gray-800 text-right bg-gray-50 dark:bg-gray-950">
+                <button @click="cvModal = false" class="px-5 py-2 bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-sm font-semibold rounded-xl transition-all">
+                    Close Document View
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
